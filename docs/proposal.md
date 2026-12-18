@@ -140,9 +140,19 @@ flowchart LR
 
 | -ing | すること |
 | --- | --- |
-| **Reflecting** | AIの選択が、Motivating・Envisioning・Deciding に沿っているかを振り返る |
+| **Reflecting** | AIの選択が、Motivating・Envisioning・Deciding に沿っているかをチェックし、そのうえで違和感を拾う |
 | **Learning** | 振り返りから学ぶ。間違いを認め、課題・コンセプト・決断の解像度を上げる |
 | **Steering** | Learningで学んだことを根っこ（主にDeciding、必要ならMotivating・Envisioningも）の更新として書き、その更新がどこまで影響するかを確かめ、Producingに適用する |
+
+**会話で見るとこうなる**
+
+| 会話 | -ing |
+| --- | --- |
+| 「なんでそう実装したの？」「ここにそう書いてあるので」 | Reflecting：選択を根っこまでたどってチェックする |
+| 「ああ、それは説明が悪いな」 | Learning：違和感の正体をつかみ、間違いを認める |
+| 「修正しよう」 | Steering：根っこを書き換え、影響を確かめて適用する |
+
+Reflectingは、ずれのチェックで終わらない。選択が根っこどおりでも、たどった先の根っこに違和感を覚えることがある。それを拾うのもReflectingの役目で、Learningの入口になる。
 
 **Steeringの流れ**（Learningのあとに行う）
 
