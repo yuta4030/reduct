@@ -32,6 +32,12 @@
 - **Realizing**：人間の言葉は「今どうなってるかだけでいい。過去どうだったかはlogに残していきたい。シンプルに保ちたい」。MEDは今の状態を書く場所で、どう変わってきたかは、このセッション記録とgitの履歴が持つ。reductの定義（MEDと、その更新の履歴）とも合っている。
 - **Redirecting**：MEDから過去を前提にした書き方を除いた。あわせて、Reductingの記録は人間に確かめずに書き続けることにした（このファイル）。
 
+### 5. Redirectingは、MEDを書き換えたところで終わる
+
+- **Reflecting**：人間が、図の「影響を確かめて適用」の線が気になると言った。この線はRedirectingからProducingへ直接引かれ、MEDを通っていない。「ReductingとProducingのつなぎ目はMEDだけ」と食い違う。本文でも、Redirectingの定義、流れの3つ目「適用する」、会話の対応表、Reflectingの結果の表、ワークフローが、Redirectingの中に「Producingに適用する」を含んでいた。Steeringを「選択を差し替えてProducingを直す」と定義していたころの形が残っていた。
+- **Realizing**：AIが2つの案を出した。A：図の線だけ消し、適用はRedirectingに残す。B：Redirectingは、MEDを書き換えたところで終わり、適用はAIが更新されたMEDを読んで行うProducingの仕事にする。人間はBを選んだ。「影響を確かめる」は、何を残し何を壊すかを人間が決めることなので、MEDの書き換えの一部としてRedirectingに残る。
+- **Redirecting**：図からRedirecting → Producingの線を消し、Deciding → Choosingの線に「読んで選択」を付けた。本文の該当箇所から「適用」を外し、直すのはProducingの仕事だと書いた。
+
 ## 残っていること
 
 - 区切り線より後ろのたたき台（ドキュメント体系、Linter、ワークフロー、MVP範囲など）を、今のMEDに合わせて見直す
