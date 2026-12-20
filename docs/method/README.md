@@ -4,17 +4,17 @@ Reductingは、AIと一緒にプロダクトを作るときに、人間が方向
 
 ## 一言でいうと
 
-- 人間は **MED**（なぜ作るか・なにを作るか・どう作るか）を持つ。
+- 人間は **MED**（Motivating：なぜ作るか・Envisioning：なにを作るか・Deciding：どう作るか）を持つ。
 - AIはMEDを読んで、止まらずに作る（**Producing**）。
-- 人間は区切りごとに、できたものをMEDに照らし、**3つのRe**（Reflecting → Realizing → Redirecting）でMEDを更新する（**Reducting**）。
-- MEDとその更新の履歴が、**reduct** として積み上がる。
+- 人間は区切りごとに、できたものをMEDに照らし、**3つのRe**（Reflecting：振り返る → Realizing：気づく → Redirecting：向け直す）でMEDを更新する（**Reducting**）。
+- AIのProducingで **product** がどんどん発展すると同時に、人間のReductingで、MEDとReの記録が **reduct** として積み上がる。
 
 | | Producing | Reducting |
 | --- | --- | --- |
 | 担い手 | AI | 人間（下ごしらえと下書きはAI） |
 | すること | MEDを読んで選び、作る | MEDを持ち、3つのReで更新する |
-| 積み上がるもの | product（コード、テスト、文書） | reduct（MEDと、その更新の記録） |
-| リズム | 速く、たくさん、止めない | ゆっくり、ときどき、選んだタイミングで |
+| 積み上がるもの | product（コード、テスト、文書） | reduct（MEDと、Reの記録） |
+| リズム | 速く、たくさん、止めない | 人間ができる範囲で、状況とプロダクトの段階に応じて |
 
 ReductingとProducingのつなぎ目はMEDだけ。人間はAIに選択を一つずつ指示しない。直したいことは、MEDを書き換えて伝える。
 
@@ -26,23 +26,25 @@ ReductingとProducingのつなぎ目はMEDだけ。人間はAIに選択を一つ
 | Reductingの記録 | 1回分を1ファイル | [templates/reducting-record.md](templates/reducting-record.md) |
 | エージェント向けのガイド | エージェントが最初に読む場所（`CLAUDE.md`、`AGENTS.md` など）から参照する | [agent-guide.md](agent-guide.md) |
 
-道具はいらない。文書とGitとPRだけで回せる。
+道具がなくても、文書とGitとPRだけで回せる。回しやすくする仕組みとツール（`reduct`）は、これから作る。
 
 ## 進め方
 
 ```mermaid
 flowchart LR
-  A[1. MEDを書く] --> B[2. 先に作らせる]
+  A[1. 初期MEDを書く] --> Q{依頼を<br/>今のMEDで<br/>解釈できるか}
+  Q -- できる --> B[2. 先に作らせる]
+  Q -- できない --> C
   B --> C[3. Reflecting]
   C -- ずれ無し --> F[5. 記録してPRに乗せる]
   C -- ずれ・違和感 --> D[4. Realizing → Redirecting]
   D --> F
-  F --> B
+  F -- 次の依頼 --> Q
 ```
 
-### 1. MEDを書く
+### 1. 初期MEDを書く
 
-[templates/med.md](templates/med.md) を埋める。粗くてよい。下書きはAIに書かせてよく、人間が読んで決めたものがMEDになる。
+最初に書くMEDを **初期MED** と呼ぶ。[templates/med.md](templates/med.md) を埋める。初期MEDは粗くてよい。下書きはAIに書かせてよく、人間が読んで決めたものがMEDになる。
 
 - **Motivating**：誰の、何を解くか。課題と、そこから気づいたこと（インサイト）。
 - **Envisioning**：どういう形で解くか。できあがったとき何が起きているか。
@@ -52,13 +54,14 @@ flowchart LR
 
 ### 2. 先に作らせる
 
-AIに、今のMEDで作らせる。AIはMEDから決まらないところを推測で埋めて進み、どこを埋めたかを書き残す（[agent-guide.md](agent-guide.md)）。
+AIに、今のMEDで作らせる。AIはMEDから決まらないところを推測で埋めて進み、どこを埋めたかを書き残す（[agent-guide.md](agent-guide.md)）。人間はこの間、選択を一つずつ承認しない。
 
-人間はこの間、選択を一つずつ承認しない。
+- **見通せない、決めきれないときほど、先に作らせる**：投機的実行。作ったものを見れば決められることが多い。外れたら捨てればよく、外れたこと自体がMEDを育てる材料になる。
+- **今のMEDでは解釈できない依頼は、先に3つのReへ進む**：依頼がMEDのどこにも当てはまらない、またはMEDと食い違うときは、作る前にReflectingから始め、MEDを更新してから作らせる。
 
 ### 3. Reflecting：照らして、違和感を拾う
 
-区切りで、できたものをMEDに照らす。区切りは使い手が選ぶ。PRは分かりやすい区切りのひとつ。ほかに、戦術の区切り、AIが推測で埋めたとき、気になったときなど。
+区切りで、できたものをMEDに照らす。今のMEDで解釈できない依頼から始めるときは、依頼そのものをMEDに照らす。区切りは使い手が選ぶ。PRは分かりやすい区切りのひとつ。ほかに、戦術の区切り、AIが推測で埋めたとき、気になったときなど。
 
 1. AIに下ごしらえをさせる。選択を「MEDまでたどれる／たどれない／MEDと矛盾していそう」に仕分け、推測で埋めた箇所を挙げさせる。
 2. 人間は、あやしいものから見る。すべてを読まなくてよい。
