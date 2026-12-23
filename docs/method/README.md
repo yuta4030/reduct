@@ -26,7 +26,7 @@ ReductingとProducingのつなぎ目はMEDだけ。人間はAIに選択を一つ
 | Reの記録（経緯） | コミットメッセージ | [templates/commit-message.md](templates/commit-message.md) |
 | エージェント向けのガイド | エージェントが最初に読む場所（`CLAUDE.md`、`AGENTS.md` など）から参照する | [agent-guide.md](agent-guide.md) |
 
-道具がなくても、文書とGitとPRだけで回せる。回しやすくする仕組みとツール（`reduct`）は、これから作る。
+道具がなくても、文書とGitとPRだけで回せる。回しやすくするツールは [reduct-tools](https://github.com/yuta4030/reduct-tools) で作っている。
 
 ## 試し方とやめ方
 
