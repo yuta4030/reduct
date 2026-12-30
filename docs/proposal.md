@@ -2,6 +2,8 @@
 
 Dec 18, 2026 · @hal4030
 
+> **過去の企画書**。今のMEDは [med.md](med.md)、やり方は [手引き](method/README.md) にある。ここは更新しない。
+
 **Reducting** は、Motivating・Envisioning・Deciding（MED）を定義し、3つのRe（Reflecting・Realizing・Redirecting）を繰り返してMEDを更新し続けることで、プロダクト開発を行う手法。AIが速く前へ進めるプロダクトを、人間がMEDへ引き戻し、正しい方向へ進め直す。Reductingの積み重ねを **reduct** と呼ぶ。このリポジトリでは、手法と、reductを扱うツール `reduct` を作る。
 
 名前はラテン語から。product は pro-（前へ）＋ ducere（導く）、reduct は re-（後ろへ）＋ ducere。AIが **Producing** を担ってproductを積み上げ、人間が **Reducting** を担ってreductを積み上げる。Reductingすることで、Producingは正しい方向へ進む。
