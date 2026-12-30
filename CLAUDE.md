@@ -2,7 +2,7 @@
 
 @docs/method/agent-guide.md
 
-ガイドの `<MEDのファイル>` は、このリポジトリでは `docs/proposal.md`。MEDはMotivating・Envisioning・Decidingの3章で、区切り線より後ろはProducingのたたき台と未決事項。
+ガイドの `<MEDのファイル>` は、このリポジトリでは `docs/med.md`。`docs/proposal.md` は過去の企画書で、今の方向としては読まない。
 
 ## コマンド
 

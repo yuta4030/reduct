@@ -92,7 +92,7 @@ def main(argv=None):
     p = commands.add_parser("lint", help="コミットメッセージを確かめる")
     p.add_argument("revs", nargs="?", default="origin/main..HEAD",
                    help="確かめるコミットの範囲（既定: %(default)s）")
-    p.add_argument("--med", default="docs/proposal.md",
+    p.add_argument("--med", default="docs/med.md",
                    help="MEDのファイル。リポジトリのルートから書く（既定: %(default)s）")
     p.add_argument("--error", action="append", default=[], choices=RULES,
                    help="指摘があれば失敗させるルール。既定では知らせるだけ")
