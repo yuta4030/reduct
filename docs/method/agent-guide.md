@@ -1,6 +1,6 @@
 # エージェント向けガイド
 
-このリポジトリはReductingで開発している。AIエージェントは、作業を始める前にこのガイドを読む。手法の全体は [README.md](README.md) にある。
+このリポジトリはReductingで開発している。AIエージェントは、作業を始める前にこのガイドを読む。手法の全体は [手引き](https://github.com/yuta4030/reduct/blob/main/docs/method/README.md) にある。
 
 ## 最初に読むもの
 
